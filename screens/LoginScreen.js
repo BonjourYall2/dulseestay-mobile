@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 
 import {
   Alert,
+  Image,
+  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -9,9 +14,8 @@ import {
   View,
 } from "react-native";
 
-import * as WebBrowser from "expo-web-browser";
-
 import * as Google from "expo-auth-session/providers/google";
+import * as WebBrowser from "expo-web-browser";
 
 import {
   GoogleAuthProvider,
@@ -27,19 +31,15 @@ WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState("");
-
   const [password, setPassword] = useState("");
 
   // GOOGLE AUTH
-  const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
-    expoClientId:
-      "475211308930-phj1o7l2021kv8p9n89dovuc6h9dga1k.apps.googleusercontent.com",
 
+  const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
     androidClientId:
       "475211308930-utjgclgpm6t9fs8j8a38l15pe352rsah.apps.googleusercontent.com",
   });
 
-  // GOOGLE RESPONSE
   useEffect(() => {
     if (response?.type === "success") {
       const { id_token } = response.params;
@@ -54,153 +54,231 @@ export default function LoginScreen({ navigation }) {
             doc(db, "users", user.uid),
             {
               name: user.displayName,
-
               email: user.email,
-
               role: "user",
-
               profileImage: user.photoURL,
             },
-            {
-              merge: true,
-            },
+            { merge: true },
           );
-
-          Alert.alert("Success", "Google Login Successful!");
 
           navigation.replace("Main");
         })
-
         .catch((error) => {
           Alert.alert("Error", error.message);
         });
     }
   }, [response]);
 
-  // EMAIL LOGIN
   const loginUser = async () => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
 
       navigation.replace("Main");
     } catch (error) {
-      Alert.alert("Error", error.message);
+      Alert.alert("Login Failed", error.message);
     }
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.logo}>DulseeStay</Text>
+    <ImageBackground
+      source={require("../assets/images/hotelbg.jpg")}
+      style={styles.background}
+      blurRadius={5}
+    >
+      <View style={styles.overlay} />
 
-      <Text style={styles.subtitle}>Welcome Back</Text>
-
-      {/* EMAIL */}
-
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-      />
-
-      {/* PASSWORD */}
-
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
-
-      {/* LOGIN */}
-
-      <TouchableOpacity style={styles.button} onPress={loginUser}>
-        <Text style={styles.buttonText}>Login</Text>
-      </TouchableOpacity>
-
-      {/* GOOGLE */}
-
-      <TouchableOpacity
-        style={styles.googleButton}
-        onPress={() => promptAsync()}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <Text style={styles.googleText}>Continue with Google</Text>
-      </TouchableOpacity>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* TITLE */}
 
-      {/* REGISTER */}
+          <View style={styles.header}>
+            <Text style={styles.welcome}>WELCOME to</Text>
 
-      <TouchableOpacity onPress={() => navigation.navigate("Register")}>
-        <Text style={styles.registerText}>Don't have an account? Register</Text>
-      </TouchableOpacity>
-    </View>
+            <Text style={styles.brand}>DulseeStay</Text>
+          </View>
+
+          {/* EMAIL */}
+
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Email</Text>
+
+            <TextInput
+              style={styles.input}
+              value={email}
+              onChangeText={setEmail}
+              placeholder=""
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+          </View>
+
+          {/* PASSWORD */}
+
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Password</Text>
+
+            <TextInput
+              style={styles.input}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+              placeholder=""
+            />
+          </View>
+
+          {/* LOGIN */}
+
+          <TouchableOpacity style={styles.loginButton} onPress={loginUser}>
+            <Text style={styles.loginText}>Login</Text>
+          </TouchableOpacity>
+
+          {/* CONTINUE */}
+
+          <Text style={styles.continueText}>or continue with</Text>
+
+          {/* GOOGLE */}
+
+          <TouchableOpacity
+            style={styles.googleButton}
+            onPress={() => promptAsync()}
+          >
+            <Image
+              source={{
+                uri: "https://cdn-icons-png.flaticon.com/512/2991/2991148.png",
+              }}
+              style={styles.googleIcon}
+            />
+
+            <Text style={styles.googleLabel}>Google</Text>
+          </TouchableOpacity>
+
+          {/* REGISTER */}
+
+          <TouchableOpacity onPress={() => navigation.navigate("Register")}>
+            <Text style={styles.registerText}>
+              Don't have an account?{" "}
+              <Text style={styles.registerLink}>Register</Text>
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  background: {
     flex: 1,
+  },
+
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(255,255,255,0.25)",
+  },
+
+  scroll: {
+    flexGrow: 1,
     justifyContent: "center",
-    padding: 25,
-    backgroundColor: "#F3F4F6",
+    paddingHorizontal: 35,
   },
 
-  logo: {
-    fontSize: 42,
-    fontWeight: "bold",
-    marginBottom: 10,
-    color: "#111827",
+  header: {
+    alignItems: "center",
+    marginBottom: 50,
   },
 
-  subtitle: {
-    fontSize: 18,
-    color: "#6B7280",
-    marginBottom: 40,
+  welcome: {
+    fontSize: 32,
+    color: "#000",
+    fontWeight: "400",
+  },
+
+  brand: {
+    fontSize: 22,
+    color: "#2563EB",
+    marginTop: 8,
+    fontWeight: "500",
+  },
+
+  inputGroup: {
+    marginBottom: 28,
+  },
+
+  label: {
+    fontSize: 16,
+    color: "#000",
+    marginBottom: 8,
   },
 
   input: {
-    backgroundColor: "white",
-    padding: 16,
-    borderRadius: 16,
-    marginBottom: 15,
-    fontSize: 16,
+    height: 50,
+    backgroundColor: "#F8F8F8",
+    borderWidth: 1,
+    borderColor: "#000",
+    borderRadius: 12,
+    paddingHorizontal: 15,
   },
 
-  button: {
-    backgroundColor: "#2563EB",
-    padding: 18,
-    borderRadius: 16,
+  loginButton: {
+    height: 50,
+    backgroundColor: "#2D2D31",
+    borderRadius: 12,
+    justifyContent: "center",
     alignItems: "center",
-    marginTop: 10,
+    marginTop: 12,
   },
 
-  buttonText: {
-    color: "white",
+  loginText: {
+    color: "#FFF",
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: "500",
+  },
+
+  continueText: {
+    textAlign: "center",
+    marginTop: 30,
+    marginBottom: 20,
+    fontSize: 16,
+    color: "#000",
   },
 
   googleButton: {
-    backgroundColor: "white",
-    padding: 18,
-    borderRadius: 16,
-    alignItems: "center",
-    marginTop: 15,
+    height: 50,
+    backgroundColor: "#FFF",
     borderWidth: 1,
-    borderColor: "#D1D5DB",
+    borderColor: "#000",
+    borderRadius: 12,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
 
-  googleText: {
-    color: "#111827",
-    fontSize: 16,
-    fontWeight: "bold",
+  googleIcon: {
+    width: 24,
+    height: 24,
+    marginRight: 10,
+  },
+
+  googleLabel: {
+    fontSize: 18,
+    color: "#000",
   },
 
   registerText: {
-    marginTop: 25,
     textAlign: "center",
-    color: "#2563EB",
-    fontWeight: "bold",
+    marginTop: 25,
     fontSize: 16,
+    color: "#000",
+  },
+
+  registerLink: {
+    color: "#1D4ED8",
+    fontWeight: "500",
   },
 });

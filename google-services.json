@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "928478941642",
+    "firebase_url": "https://dulsee-stay-5e318-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "dulsee-stay-5e318",
+    "storage_bucket": "dulsee-stay-5e318.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928478941642:android:8a3f4edee743ebdfd6bf33",
+        "android_client_info": {
+          "package_name": "com.bonjouryall.DulseeStay"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "928478941642-fl0h99r0lajqi5s4278fgdu8vdfqnpoq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bonjouryall.DulseeStay",
+            "certificate_hash": "b95393e32e4a60b9eb1b1a7b51995c1ac2c8c1ae"
+          }
+        },
+        {
+          "client_id": "928478941642-ntvfgvckm73dfng7e6eo3rtmjndt0v5b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAi3MxoFDKBomwkghxAsZuyCL--g9UvR-s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "928478941642-ntvfgvckm73dfng7e6eo3rtmjndt0v5b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

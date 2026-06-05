@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import {
   Alert,
   Image,
-  RefreshControl,
+  ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
@@ -148,95 +148,97 @@ function ProfileScreen({ navigation }) {
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
+    <ImageBackground
+      source={require("../assets/images/hotelbg.jpg")}
+      style={{ flex: 1 }}
+      blurRadius={2}
     >
-      <Text style={styles.title}>My Profile</Text>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>My Profile</Text>
 
-      {/* IMAGE */}
+        {/* IMAGE */}
 
-      <TouchableOpacity style={styles.imageContainer} onPress={pickImage}>
-        <Image
-          source={{
-            uri: image,
-          }}
-          style={styles.image}
-        />
+        <TouchableOpacity style={styles.imageContainer} onPress={pickImage}>
+          <Image
+            source={{
+              uri: image,
+            }}
+            style={styles.image}
+          />
 
-        <Text style={styles.changePhoto}>Change Photo</Text>
-      </TouchableOpacity>
-
-      {/* PROFILE */}
-
-      <View style={styles.card}>
-        <TextInput
-          style={styles.input}
-          value={name}
-          onChangeText={setName}
-          placeholder="Name"
-        />
-
-        <TextInput style={styles.input} value={email} editable={false} />
-
-        <TouchableOpacity style={styles.button} onPress={saveProfile}>
-          <Text style={styles.buttonText}>Save Profile</Text>
+          <Text style={styles.changePhoto}>Change Photo</Text>
         </TouchableOpacity>
-      </View>
 
-      {/* PASSWORD */}
+        {/* PROFILE */}
 
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Change Password</Text>
+        <View style={styles.card}>
+          <TextInput
+            style={styles.input}
+            value={name}
+            onChangeText={setName}
+            placeholder="Name"
+          />
 
-        <TextInput
-          style={styles.input}
-          placeholder="New Password"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
+          <TextInput style={styles.input} value={email} editable={false} />
 
-        <TouchableOpacity style={styles.button} onPress={changePassword}>
-          <Text style={styles.buttonText}>Update Password</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* BOOKINGS */}
-
-      <Text style={styles.sectionTitle}>Booking History</Text>
-
-      {bookings.map((item) => (
-        <View key={item.id} style={styles.bookingCard}>
-          <Text style={styles.roomName}>{item.roomName}</Text>
-
-          <Text>Status: {item.status}</Text>
+          <TouchableOpacity style={styles.button} onPress={saveProfile}>
+            <Text style={styles.buttonText}>Save Profile</Text>
+          </TouchableOpacity>
         </View>
-      ))}
 
-      {/* LOGOUT */}
+        {/* PASSWORD */}
 
-      <TouchableOpacity style={styles.logoutButton} onPress={logoutUser}>
-        <Text style={styles.buttonText}>Logout</Text>
-      </TouchableOpacity>
-    </ScrollView>
+        <View style={styles.card}>
+          <Text style={styles.sectionTitle}>Change Password</Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="New Password"
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+          />
+
+          <TouchableOpacity style={styles.button} onPress={changePassword}>
+            <Text style={styles.buttonText}>Update Password</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* BOOKINGS */}
+
+        <Text style={styles.sectionTitle}>Booking History</Text>
+
+        {bookings.map((item) => (
+          <View key={item.id} style={styles.bookingCard}>
+            <Text style={styles.roomName}>{item.roomName}</Text>
+
+            <Text>Status: {item.status}</Text>
+          </View>
+        ))}
+
+        {/* LOGOUT */}
+
+        <TouchableOpacity style={styles.logoutButton} onPress={logoutUser}>
+          <Text style={styles.buttonText}>Logout</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#F3F4F6",
-    padding: 20,
+    padding: 15,
+    paddingBottom: 10,
   },
 
   title: {
-    fontSize: 32,
+    fontSize: 24,
+    color: "#2D1F14",
     fontWeight: "bold",
-    marginTop: 50,
-    marginBottom: 20,
+    marginTop: 20,
+    marginBottom: 15,
+    paddingHorizontal: 15,
   },
 
   imageContainer: {
@@ -245,9 +247,9 @@ const styles = StyleSheet.create({
   },
 
   image: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+    width: 100,
+    height: 100,
+    borderRadius: 50,
   },
 
   changePhoto: {
@@ -257,28 +259,28 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: "white",
-    padding: 20,
+    backgroundColor: "rgba(245,235,220,0.92)",
     borderRadius: 20,
+    padding: 20,
     marginBottom: 25,
   },
 
   input: {
-    backgroundColor: "#F3F4F6",
-    padding: 15,
-    borderRadius: 12,
+    backgroundColor: "#F8F1E7",
+    padding: 12,
+    borderRadius: 10,
     marginBottom: 15,
   },
 
   button: {
-    backgroundColor: "#2563EB",
-    padding: 15,
+    backgroundColor: "#4A3428",
+    padding: 12,
     borderRadius: 12,
     alignItems: "center",
   },
 
   logoutButton: {
-    backgroundColor: "#DC2626",
+    backgroundColor: "#6B4F35",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",
@@ -292,14 +294,14 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: "bold",
     marginBottom: 15,
   },
 
   bookingCard: {
-    backgroundColor: "white",
-    padding: 20,
+    backgroundColor: "rgba(245,235,220,0.92)",
+    padding: 15,
     borderRadius: 20,
     marginBottom: 15,
   },
